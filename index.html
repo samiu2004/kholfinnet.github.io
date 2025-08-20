@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kohl's Partner – Rachael Ray Cookware Set</title>
+  <meta name="description" content="Discover the Rachael Ray cookware set. See why home cooks love it and continue to our trusted partner to review the latest details." />
+  <style>
+    :root{
+      --bg:#0b0f1c;            /* deep midnight */
+      --panel:#0f1626;         /* glossy panel */
+      --text:#f3f5f7;          /* light text */
+      --muted:#9aa7b6;         /* muted text */
+      --accent:#ff4d00;        /* lava orange */
+      --accent-2:#ffd166;      /* warm gold */
+      --accent-3:#7cf6ff;      /* cool cyan */
+      --ok:#35e07a;            /* success */
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{margin:0;height:100%}
+    body{
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text); background: var(--bg); line-height:1.6; overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1140px,100%);margin-inline:auto;padding:clamp(16px,3vw,28px)}
+
+    /* Motion background (CGI-style) */
+    .stage{position:fixed;inset:0;z-index:-2;background:radial-gradient(1400px 800px at 50% -10%, rgba(255,77,0,.18), transparent),
+                                   radial-gradient(1000px 600px at -10% 40%, rgba(124,246,255,.16), transparent),
+                                   radial-gradient(1200px 700px at 120% 60%, rgba(255,209,102,.12), transparent), var(--bg);}
+    .glow{position:fixed;inset:-20%;z-index:-1;filter:blur(80px);opacity:.75;animation: swirl 30s linear infinite}
+    @keyframes swirl{to{transform:rotate(1turn)}}
+    canvas#fx{position:fixed;inset:0;z-index:-1}
+
+    /* Header */
+    .nav{position:sticky;top:0;z-index:30;background:rgba(11,15,28,.6);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:.6rem;align-items:center;font-weight:800;letter-spacing:.3px}
+    .brand .logo{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,var(--accent),#ff8a3a);box-shadow:0 0 28px rgba(255,77,0,.6)}
+    .nav-cta{display:none}
+
+    /* Hero */
+    .hero{position:relative}
+    .hero-grid{display:grid;grid-template-columns: 1.05fr .95fr;gap:clamp(18px,3vw,36px);align-items:center}
+    h1{font-size: clamp(28px, 5.2vw, 52px);line-height:1.08;margin:.2rem 0 .6rem;font-weight:900}
+    .sub{color:var(--muted)}
+    .badges{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 24px}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);font-size:13px}
+    .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px rgba(53,224,122,.9)}
+    .panel{background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:clamp(16px,2.6vw,24px);box-shadow:0 12px 34px rgba(0,0,0,.45)}
+
+    .cta{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:14px 22px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#ff7b2c);
+      color:#0b0f1c;font-weight:900;letter-spacing:.3px;text-transform:uppercase;box-shadow:0 10px 26px rgba(255,77,0,.45), inset 0 1px 0 rgba(255,255,255,.35);
+      transition:transform .12s ease, box-shadow .2s ease}
+    .cta:hover{transform:translateY(-1px);box-shadow:0 18px 36px rgba(255,77,0,.55), inset 0 1px 0 rgba(255,255,255,.45)}
+
+    /* Sections */
+    .section{padding: clamp(24px, 6vw, 56px) 0}
+    .section h2{font-size:clamp(22px,3.6vw,34px);margin:0 0 10px}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,2.5vw,24px)}
+    .col-4{grid-column:span 4}
+    .col-6{grid-column:span 6}
+    .col-8{grid-column:span 8}
+    .feature{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:18px}
+    .feature h3{margin:0 0 6px;font-size:clamp(16px,2.3vw,20px)}
+
+    /* Sticky CTA bar */
+    .sticky{position:sticky;bottom:0;z-index:40;background:rgba(11,15,28,.86);backdrop-filter:blur(8px);border-top:1px solid rgba(255,255,255,.08);padding:10px}
+    .sticky-inner{display:flex;gap:10px;align-items:center;justify-content:space-between}
+
+    /* FAQ */
+    details{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px}
+    summary{cursor:pointer;font-weight:700}
+    .muted{color:var(--muted)}
+
+    footer{color:var(--muted);font-size:13px;border-top:1px dashed rgba(255,255,255,.14);padding:24px 0 60px}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns:1fr}
+      .nav-cta{display:inline-flex}
+      .col-6,.col-8{grid-column:span 12}
+      .col-4{grid-column:span 6}
+    }
+    @media (max-width: 640px){
+      .col-4{grid-column:span 12}
+    }
+
+    /* CTA pulse ring */
+    .pulse{position:relative}
+    .pulse::after{content:"";position:absolute;inset:-6px;border-radius:16px;border:2px solid rgba(255,77,0,.55);opacity:0}
+    .pulse.active::after{animation:ring .6s ease-out}
+    @keyframes ring{from{opacity:1;transform:scale(.92)}to{opacity:0;transform:scale(1.12)}}
+  </style>
+</head>
+<body>
+  <!-- CGI-like motion layers -->
+  <div class="stage"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="brand"><span class="logo"></span> Cookware Deals</div>
+      <a class="cta nav-cta pulse" data-role="cta" href="#">Claim Offer</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Make Every Meal Shine — <span style="color:var(--accent-2)">Rachael Ray Cookware Set</span></h1>
+          <p class="sub">Quick heating. Even sear. Easy cleanup. See why home cooks love this set and continue to our trusted partner to review current details.</p>
+          <div class="badges">
+            <span class="badge"><span class="dot"></span> Secure partner checkout</span>
+            <span class="badge">24/7 availability</span>
+            <span class="badge">Mobile & desktop optimized</span>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+            <a class="cta pulse" data-role="cta" href="#">View Today’s Deal</a>
+            <span class="muted" style="font-size:12px">You’ll be redirected to our partner site to complete.</span>
+          </div>
+        </div>
+        <div>
+          <div class="panel">
+            <h3 style="margin-top:0">Why cooks choose this set</h3>
+            <ul class="muted" style="margin:0 0 10px 18px">
+              <li>Durable nonstick for easy release & cleanup</li>
+              <li>Fast, even heating for reliable results</li>
+              <li>Comfort-grip handles & shatter‑resistant lids</li>
+              <li>Oven‑safe to high temps (see details on next page)</li>
+              <li>Versatile pieces for daily meals & meal prep</li>
+            </ul>
+            <p class="muted" style="font-size:12px;margin:0">Specs may vary by supplier. Review the current offer on the next page.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid">
+          <div class="feature col-4">
+            <h3>Quality You Can Feel</h3>
+            <p class="muted">Built for daily cooking with balanced weight and smooth nonstick surfaces.</p>
+          </div>
+          <div class="feature col-4">
+            <h3>Cook Faster, Clean Faster</h3>
+            <p class="muted">Heat‑efficient base and nonstick coating help reduce cleanup time.</p>
+          </div>
+          <div class="feature col-4">
+            <h3>Great Gift, Better Upgrade</h3>
+            <p class="muted">Perfect for first kitchens, wedding gifts, or refreshing worn‑out pans.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>How it works</h2>
+        <div class="grid">
+          <div class="feature col-4">
+            <h3>1) Tap “View Today’s Deal”</h3>
+            <p class="muted">We’ll forward you to our trusted partner instantly.</p>
+          </div>
+          <div class="feature col-4">
+            <h3>2) Review Details</h3>
+            <p class="muted">See contents, current pricing, and terms on the next page.</p>
+          </div>
+          <div class="feature col-4">
+            <h3>3) Complete Securely</h3>
+            <p class="muted">Finish on the partner site using their encrypted checkout.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Common questions</h2>
+        <div class="grid">
+          <div class="col-6">
+            <details open>
+              <summary>Is this an official brand promotion?</summary>
+              <p class="muted">This is an informational pre‑landing page. You’ll complete your request on a partner website. Trademarks belong to their respective owners.</p>
+            </details>
+          </div>
+          <div class="col-6">
+            <details>
+              <summary>Any time limits?</summary>
+              <p class="muted">Offer availability can change. If you’re interested, proceed now to review the latest details.</p>
+            </details>
+          </div>
+          <div class="col-6">
+            <details>
+              <summary>Will I see the exact set before I continue?</summary>
+              <p class="muted">Yes — contents, pricing, and requirements appear on the partner page.</p>
+            </details>
+          </div>
+          <div class="col-6">
+            <details>
+              <summary>Is my information safe?</summary>
+              <p class="muted">The next page uses secure, encrypted forms handled by the partner.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sticky">
+      <div class="container sticky-inner">
+        <div style="display:flex;gap:10px;align-items:center"><strong>Ready to continue?</strong><span class="muted" id="timer"></span></div>
+        <a class="cta pulse" data-role="cta" href="#">View Today’s Deal</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="yr"></span> Cookware Deals. Independent informational page. This site is not endorsed by or affiliated with Kohl’s. All trademarks are property of their respective owners.</p>
+      <p><a href="#">Privacy</a> · <a href="#">Terms</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // === Offer + tracking config ===
+    const OFFER_BASE = "https://finnetpartners.o18a.com/c?o=21744770&m=24464&a=695247&aff_click_id="; // required
+    const TRACKING_PIXEL_URL = null; // optional: e.g. "https://your-tracker.example/pixel"
+
+    // Resolve click id from known params, else generate one
+    const qs = new URLSearchParams(location.search);
+    function randomHex(n=16){return Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>b.toString(16).padStart(2,'0')).join('')}
+    const clickId = qs.get('aff_click_id') || qs.get('click_id') || qs.get('cid') || qs.get('s1') || randomHex(12);
+    const finalUrl = OFFER_BASE + encodeURIComponent(clickId);
+
+    // Wire CTAs
+    document.querySelectorAll('[data-role="cta"]').forEach(btn=>{
+      btn.href = finalUrl;
+      btn.addEventListener('click',()=>{
+        btn.classList.remove('active'); void btn.offsetWidth; btn.classList.add('active');
+        if(TRACKING_PIXEL_URL){
+          const img = new Image(1,1);
+          const d = TRACKING_PIXEL_URL.includes('?')?'&':'?';
+          img.src = TRACKING_PIXEL_URL + d + 'cid=' + encodeURIComponent(clickId) + '&t=' + Date.now();
+          img.alt = ''; img.style.position='absolute'; img.style.left='-9999px'; document.body.appendChild(img);
+        }
+      })
+    })
+
+    // Session timer (soft urgency)
+    const tEl = document.getElementById('timer');
+    let left = 9*60 + 59; // 9:59
+    (function tick(){
+      const m = String(Math.floor(left/60)).padStart(2,'0'), s = String(left%60).padStart(2,'0');
+      tEl.textContent = ` · session hold ${m}:${s}`;
+      left = Math.max(0, left-1); setTimeout(tick,1000);
+    })();
+
+    // Footer year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // === Particle FX (canvas) ===
+    const c = document.getElementById('fx'); const x = c.getContext('2d');
+    let W,H, DPR = Math.max(1, Math.min(2, window.devicePixelRatio||1));
+    function size(){ W = c.width = Math.floor(innerWidth*DPR); H = c.height = Math.floor(innerHeight*DPR); c.style.width = innerWidth+'px'; c.style.height = innerHeight+'px'; }
+    size(); addEventListener('resize', size);
+
+    const P = []; const COUNT = 90; // performance-friendly
+    function spawn(){
+      return {x: Math.random()*W, y: Math.random()*H, z: Math.random()*1+0.4, vx:(Math.random()-.5)*.25, vy:(Math.random()-.5)*.25, r: (Math.random()*2+1)*DPR, hue: Math.random()<.6? 18 : (Math.random()<.5? 195: 45)}
+    }
+    for(let i=0;i<COUNT;i++) P.push(spawn());
+
+    function step(){
+      x.clearRect(0,0,W,H);
+      // soft vignette
+      const g = x.createRadialGradient(W*.5,H*.4,0,W*.5,H*.4,Math.max(W,H)*.9);
+      g.addColorStop(0,'rgba(255,255,255,0.04)'); g.addColorStop(1,'rgba(0,0,0,0)');
+      x.fillStyle = g; x.fillRect(0,0,W,H);
+
+      for(const p of P){
+        p.x += p.vx * (1.5*p.z); p.y += p.vy * (1.5*p.z);
+        if(p.x< -50||p.x>W+50||p.y< -50||p.y>H+50){ Object.assign(p, spawn()); }
+        // glowing orb
+        x.beginPath();
+        const grd = x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);
+        const col = `hsla(${p.hue}, 100%, 60%, `; // hue based
+        grd.addColorStop(0, col+`0.8)`); grd.addColorStop(1, col+`0)`);
+        x.fillStyle = grd; x.arc(p.x,p.y,p.r*4,0,Math.PI*2); x.fill();
+        // spec highlight
+        x.fillStyle = 'rgba(255,255,255,.12)'; x.beginPath(); x.arc(p.x-1.5,p.y-1.5,p.r*.6,0,Math.PI*2); x.fill();
+      }
+      requestAnimationFrame(step);
+    }
+    step();
+
+    console.log('[Prelander] clickId=', clickId, 'finalUrl=', finalUrl);
+  </script>
+</body>
+</html>
